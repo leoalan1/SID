@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID · Acero procesado</title>
+<meta name="description" content="Soluciones Industriales del Desierto (SID), Hermosillo, Sonora. Corte, doblado y roscado de varilla, anclas a medida, corte CNC y suministro de acero listo para obra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, técnico, de taller: datos y capacidades, sin narrativa.
+   IDEA: un plano de taller: cotas, piezas y especificaciones.
+   PICTURE: dibujo técnico de un ancla tipo L con placa, tuerca y cotas.
+   COLOUR and TYPE: negro y naranja de la marca SID, gris concreto de apoyo; Barlow Condensed + Barlow.
+   LAYOUT: bandas completas alternando oscuro y concreto, del plano (arriba) a la obra (contacto). */
+:root{color-scheme:dark;--bg:#111214;--steel:#1b1d20;--line:#2c2f34;--ink:#f2f1ee;--mute:#a9adb3;--or:#e66911;--or2:#ff8a3d;--con:#ecebe7;--conInk:#16171a;--conMute:#55585e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.con{background:var(--con);color:var(--conInk)}
+.con .lead,.con .muted{color:var(--conMute)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin-top:12px}
+.muted{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px;white-space:nowrap}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.btn.pri{background:var(--or);color:#140a03}
+.btn.pri:hover{background:var(--or2)}
+.btn.sec{border:1.5px solid #4a4e55;color:var(--ink)}
+.btn.sec:hover{border-color:var(--ink)}
+.con .btn.sec{border-color:#b9b8b3;color:var(--conInk)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(17,18,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:block;line-height:0}
+.inv{filter:invert(1) hue-rotate(180deg) saturate(1.5);mix-blend-mode:screen}
+.logo img{height:46px;width:auto}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:10px 0}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+
+
+/* hero */
+.hb{position:relative;min-height:min(88vh,780px);display:flex;align-items:center;overflow:hidden;background:#111214;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,18,20,.94) 0%,rgba(17,18,20,.78) 36%,rgba(17,18,20,0) 64%);pointer-events:none}
+.hcopy{position:relative;width:100%;max-width:1240px;margin:0 auto}
+.hcopy>div{max-width:600px}
+.hb h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.01em}
+.biglogo{display:block;width:clamp(250px,36vw,500px);height:auto;margin:0 0 26px -6px}
+@media(prefers-reduced-motion:no-preference){.biglogo{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+.hb h1 em{font-style:normal;color:var(--or2)}
+.kick{color:#ffb27a;font-weight:600;margin-bottom:14px}
+.hb .lead{color:#d6d4cf}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:8px 12px;font:600 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.facts b{color:var(--or2);font-weight:700}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.spark{animation:sp 1.6s infinite ease-in-out}
+.spark:nth-child(2n){animation-delay:.5s}.spark:nth-child(3n){animation-delay:1s}
+@keyframes sp{0%,100%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+@media(max-width:800px){.hb{align-items:flex-start;padding-bottom:86vw}.scene{inset:auto 0 0 auto;width:180%;height:auto}.scrim{background:linear-gradient(180deg,rgba(17,18,20,.92) 0%,rgba(17,18,20,.7) 55%,rgba(17,18,20,.05) 100%)}}
+
+/* varilla */
+.rebar{display:block;width:100%;height:30px;background:#111214}
+.rebar svg{display:block;width:100%;height:30px}
+
+/* elige */
+.choose{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch;margin-top:28px}
+.opt{background:#fff;border:1px solid #d7d6d1;border-radius:6px;padding:26px}
+.opt h3{font-size:26px}
+.opt p{margin-top:8px;color:var(--conMute)}
+.or{align-self:center;font:700 24px "Barlow Condensed",sans-serif;color:var(--or)}
+@media(max-width:700px){.choose{grid-template-columns:1fr}.or{justify-self:center}}
+
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.grid>div{background:var(--bg);padding:24px}
+.grid p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.grid h3{color:var(--ink)}
+.con .grid{background:#d0cfca;border-color:#d0cfca}
+.con .grid>div{background:var(--con)}
+.con .grid h3{color:var(--conInk)}
+.con .grid p{color:var(--conMute)}
+
+/* capacidad */
+.dias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px}
+.dias h3{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:600 20px "Barlow Condensed",sans-serif;border:1.5px solid var(--or);color:var(--or2);border-radius:4px;padding:6px 12px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:700px){.dias{grid-template-columns:1fr}}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:40px}
+.eq{background:var(--steel);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column}
+.eq .ph{margin:-22px -22px 18px;aspect-ratio:4/3;overflow:hidden;border-radius:6px 6px 0 0;background:#0c0d0e}
+.eq .ph{background:#fff}
+.eq .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.eq small{color:var(--or2);font-weight:600;font-size:14px}
+.eq h3{margin-top:4px}
+.eq .m{color:var(--mute);font-size:15px}
+.eq ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.eq li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.eq li:last-child{border-bottom:0}
+
+/* proceso */
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d0cfca;border:1px solid #d0cfca;counter-reset:s}
+.steps li{background:var(--con);padding:22px;counter-increment:s}
+.steps li::before{content:"Paso " counter(s);display:block;color:#c24e08;font-weight:600;font-size:14px;margin-bottom:6px}
+.steps h3{font-size:21px}
+.steps p{color:var(--conMute);margin-top:6px;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* por que */
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 28px;margin-top:32px}
+.why h3{font-size:20px;color:var(--or2)}
+.why p{color:var(--mute);margin-top:4px;font-size:15px}
+
+/* clientes */
+.clients{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.client{flex:1 1 260px;border:1px solid #d0cfca;background:#fff;border-radius:6px;padding:24px}
+.client small{color:#2f7a3d;font-weight:600;font-size:14px}
+.client h3{font-size:26px;margin-top:4px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.cl{list-style:none;margin:28px 0 0;padding:0}
+.cl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cl li span:first-child{color:var(--mute)}
+.cl a{text-decoration:none;font-weight:600}
+.cl a:hover{color:var(--or2)}
+.hours{background:var(--steel);border:1px solid var(--line);border-radius:6px;padding:26px;align-self:start}
+.hours table{width:100%;border-collapse:collapse;margin-top:12px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.hours tr:last-child td{border-bottom:0}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+@media(max-width:420px){.cl li{grid-template-columns:1fr;gap:2px}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio"><img class="inv" src="logo.png" alt="SID · Soluciones Industriales del Desierto" width="75" height="40"></a>
+    <div class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#capacidad">Capacidad</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#industrias">Industrias</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn pri" href="https://wa.me/526621371440">Cotiza por WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<section class="hb" id="inicio">
+  <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121316"/><stop offset=".45" stop-color="#3b1c0c"/><stop offset=".78" stop-color="#c9560f"/><stop offset=".86" stop-color="#ff9a3d"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#2a2d31"/><stop offset=".3" stop-color="#7d838a"/><stop offset=".55" stop-color="#c6cbd0"/><stop offset=".85" stop-color="#5b6168"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+      <linearGradient id="nut" x1="0" x2="1"><stop offset="0" stop-color="#3a3e43"/><stop offset=".4" stop-color="#b8bdc2"/><stop offset=".8" stop-color="#5d636a"/><stop offset="1" stop-color="#ff9a52"/></linearGradient>
+      <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a10"/><stop offset=".25" stop-color="#141416"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+      <filter id="bl"><feGaussianBlur stdDeviation="10"/></filter>
+      <g id="top">
+        <rect x="-15" y="0" width="30" height="130" fill="url(#rod)"/>
+        <path d="M-15 8h30M-15 18h30M-15 28h30M-15 38h30M-15 48h30M-15 58h30" stroke="#24272b" stroke-width="3" opacity=".7"/>
+        <rect x="-34" y="66" width="68" height="42" rx="3" fill="url(#nut)" stroke="#1d1f22"/>
+        <path d="M-12 66v42M12 66v42" stroke="#33373c" stroke-width="2"/>
+        <rect x="-46" y="108" width="92" height="12" rx="2" fill="#a9aeb4" stroke="#1d1f22"/>
+      </g>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sky)"/>
+    <circle cx="1060" cy="610" r="260" fill="url(#sun)" opacity=".9"/>
+    <circle cx="1060" cy="610" r="96" fill="#ffd27a" opacity=".85"/>
+    <path d="M0 610L120 560L260 590L420 520L560 575L700 540L840 590L980 548L1120 585L1260 530L1440 580V760H0Z" fill="#4a2512" opacity=".75"/>
+    <path d="M0 640L180 600L360 628L540 590L720 630L900 600L1080 636L1260 604L1440 630V760H0Z" fill="#26150d"/>
+    <g fill="#0f0f10">
+      <path d="M1130 640V520q0-12 11-12t11 12v120zM1130 584h-18q-9 0-9-9v-34q0-8 8-8t8 8v27h11zM1152 570h16v-30q0-8 8-8t8 8v38q0 9-9 9h-23z" opacity=".8"/>
+      <path d="M1376 640V500q0-12 11-12t11 12v140zM1376 572h-18q-9 0-9-9v-34q0-8 8-8t8 8v27h11z"/>
+    </g>
+    <rect y="640" width="1440" height="120" fill="url(#grd)"/>
+    <g opacity=".55" filter="url(#bl)" fill="#000">
+      <ellipse cx="830" cy="648" rx="90" ry="12"/><ellipse cx="1090" cy="650" rx="140" ry="12"/><ellipse cx="1270" cy="648" rx="80" ry="12"/>
+    </g>
+    <!-- J -->
+    <g>
+      <rect x="845" y="250" width="30" height="300" fill="url(#rod)"/>
+      <path d="M860 548Q860 636 800 636Q756 636 752 590" fill="none" stroke="#7d838a" stroke-width="30"/>
+      <path d="M873 548Q873 648 800 648" fill="none" stroke="#ff8a3d" stroke-width="3" opacity=".7"/>
+      <use href="#top" x="860" y="220"/>
+    </g>
+    <!-- L -->
+    <g>
+      <rect x="1005" y="190" width="30" height="380" fill="url(#rod)"/>
+      <path d="M1020 568Q1020 622 1074 622H1210" fill="none" stroke="#868c93" stroke-width="30"/>
+      <path d="M1020 636H1210" stroke="#ff8a3d" stroke-width="3" opacity=".6"/>
+      <use href="#top" x="1020" y="160"/>
+    </g>
+    <!-- I con placa -->
+    <g>
+      <rect x="1255" y="236" width="30" height="372" fill="url(#rod)"/>
+      <path d="M1200 608h140l-10 26h-120z" fill="#8b9198" stroke="#1d1f22"/>
+      <path d="M1200 608h140" stroke="#e1e4e7" stroke-width="2" opacity=".7"/>
+      <use href="#top" x="1270" y="206"/>
+    </g>
+    <g stroke="#ffc46b" stroke-width="2.5" stroke-linecap="round">
+      <path class="spark" d="M752 600l-26-30"/><path class="spark" d="M748 606l-38-12"/><path class="spark" d="M756 596l-6-40"/><path class="spark" d="M744 612l-30 4"/><path class="spark" d="M760 598l14-34"/>
+    </g>
+  </svg>
+  <div class="scrim"></div>
+  <div class="hcopy"><div>
+    <img class="biglogo inv" src="logo.png" alt="SID · Soluciones Industriales del Desierto" width="500" height="266">
+    <p class="kick">Del plano a la obra · Hermosillo, Sonora</p>
+    <h1>Anclas y acero, <em>listos para obra.</em></h1>
+    <p class="lead">Cortamos, doblamos y roscamos varilla, y fabricamos anclas a medida. Mándanos tu plano o tu lista y te entregamos las piezas terminadas.</p>
+    <div class="facts"><span><b>Anclas</b> tipo I, L y J</span><span><b>Roscado</b> 1/2" a 1 1/2"</span><span><b>Corte</b> hasta 60 mm</span></div>
+    <div class="ctas">
+      <a class="btn pri" href="https://wa.me/526621371440">Cotiza por WhatsApp · 662 137 1440</a>
+      <a class="btn sec" href="#servicios">Ver servicios</a>
+    </div>
+  </div></div>
+</section>
+<div class="rebar" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1440 30"><defs><pattern id="rb" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M10 4q6 11 0 22" fill="none" stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"/></pattern><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7177"/><stop offset=".45" stop-color="#4a4f55"/><stop offset="1" stop-color="#2c2f33"/></linearGradient></defs><rect y="3" width="1440" height="24" fill="url(#rbg)"/><rect y="3" width="1440" height="24" fill="url(#rb)"/><rect x="694" y="0" width="52" height="30" fill="#e66911"/></svg></div>
+<section class="band con" id="modalidad">
+  <div class="wrap">
+    <h2>Tú eliges cómo trabajamos</h2>
+    <div class="choose">
+      <div class="opt"><h3>Tú proporcionas el material</h3><p>Pagas únicamente el proceso que necesitas.</p></div>
+      <div class="or">ó</div>
+      <div class="opt"><h3>SID suministra y procesa</h3><p>Recibes el producto terminado, listo para usar en obra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Servicios</h2>
+    <p class="lead">Procesamos acero para construcción, industria e infraestructura.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="capacidad" style="padding-top:0">
+  <div class="wrap">
+    <h2>Capacidad y equipamiento</h2>
+    <div class="dias">
+      <div><h3>Diámetros · corte y doblado</h3><div class="chips" id="dCut"></div></div>
+      <div><h3>Diámetros · roscado</h3><div class="chips" id="dThr"></div></div>
+    </div>
+    <p class="note">Las capacidades dependen del diámetro, material y proceso.</p>
+    <div class="eqs" id="eqs"></div>
+  </div>
+</section>
+
+<section class="band con" id="proceso">
+  <div class="wrap">
+    <h2>Del plano a la obra</h2>
+    <p class="lead">Una solución integral, desde la cotización hasta la entrega.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="industrias">
+  <div class="wrap">
+    <h2>Industrias que atendemos</h2>
+    <div class="grid" id="ind"></div>
+  </div>
+</section>
+
+<section class="band" id="porque" style="padding-top:0">
+  <div class="wrap">
+    <h2>¿Por qué SID?</h2>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band con" id="productos">
+  <div class="wrap">
+    <h2>Productos y suministros</h2>
+    <div class="grid" id="prod"></div>
+    <h2 style="margin-top:clamp(48px,6vw,80px)">Clientes</h2>
+    <div class="clients">
+      <div class="client"><small>Cliente activo</small><h3>Infinitum Espacios Habitacionales</h3></div>
+      <div class="client"><small>Cliente activo</small><h3>Metalfix México</h3></div>
+    </div>
+  </div>
+</section>
+
+<div class="rebar" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1440 30"><defs><pattern id="rb" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M10 4q6 11 0 22" fill="none" stroke="#9aa0a6" stroke-width="3" stroke-linecap="round"/></pattern><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7177"/><stop offset=".45" stop-color="#4a4f55"/><stop offset="1" stop-color="#2c2f33"/></linearGradient></defs><rect y="3" width="1440" height="24" fill="url(#rbg)"/><rect y="3" width="1440" height="24" fill="url(#rb)"/><rect x="694" y="0" width="52" height="30" fill="#e66911"/></svg></div>
+<section class="band" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <h2>¿Tu proyecto es el siguiente?</h2>
+      <p class="lead">Cotiza con nosotros el procesamiento y suministro de acero para tu obra. Envía tu plano o lista de materiales por WhatsApp.</p>
+      <ul class="cl">
+        <li><span>WhatsApp</span><a href="https://wa.me/526621371440">662 137 1440</a></li>
+        <li><span>Teléfono</span><a href="tel:+526621371440">662 137 1440</a></li>
+        <li><span>Correo</span><a href="mailto:ventas@sidesierto.com.mx">ventas@sidesierto.com.mx</a></li>
+        <li><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=Av.+L%C3%A1zaro+C%C3%A1rdenas+476,+Palo+Verde,+83285+Hermosillo,+Sonora">Av. Lázaro Cárdenas 476, Palo Verde, 83285 Hermosillo, Sonora</a></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn pri" href="https://wa.me/526621371440">Cotizar por WhatsApp</a>
+        <a class="btn sec" href="https://www.google.com/maps/search/?api=1&query=Av.+L%C3%A1zaro+C%C3%A1rdenas+476,+Palo+Verde,+83285+Hermosillo,+Sonora">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="hours">
+      <h3>Horario</h3>
+      <table>
+        <tr><td>Lunes a viernes</td><td>8:00 – 17:00</td></tr>
+        <tr><td>Sábado</td><td>8:00 – 12:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="inv" src="logo.png" alt="SID" width="140" height="75" style="height:64px;width:auto">
+    <span>Soluciones Industriales del Desierto, S.A. de C.V.</span>
+    <span>Hermosillo, Sonora · 662 137 1440</span>
+  </div>
+</footer>
+
+<script>
+{
+const svc=[
+ ["Corte","Varilla corrugada y barra lisa, solera, cuadrado y ángulo. Con sierra cinta: tubería, vigas, perfilería y cortes en ángulo."],
+ ["Doblado","Doblado y conformado de varilla corrugada y barra lisa según las geometrías y especificaciones solicitadas."],
+ ["Roscado","Varilla para conexiones roscadas y sistemas de anclaje."],
+ ["Anclas a medida","Anclas según especificación: varilla roscada, placas cortadas por plasma u oxicorte CNC, tuercas y accesorios."],
+ ["Soldadura de placas","Placas fabricadas a la medida, soldadas según las especificaciones del proyecto."],
+ ["Plantillas de madera","Plantillas para anclas de construcción, cortadas en router CNC a la medida del proyecto."],
+ ["Piezas especiales","Piezas y componentes de acero según los requerimientos del proyecto."],
+ ["Corte CNC y barrenación","Router CNC con mesa de 4 × 10 ft (MDF, plásticos de ingeniería y aluminio). Plasma y oxicorte CNC para placa base, placas y cartabones. Barrenación de precisión."]
+];
+const dCut=['5/16"','3/8"','1/2"','5/8"','3/4"','1"','1 1/2"'];
+const dThr=['1/2"','5/8"','3/4"','7/8"','1"','1 1/8"','1 1/4"','1 1/2"'];
+const eqs=[
+ ["Corte","Cortadora de varilla","GQ60",["Acero al carbón: hasta 60 mm","Varilla deformada Gr. III: hasta 50 mm","Solera 100 × 25 · cuadrado 50 × 50 · ángulo 75 × 75 mm","Motor 9.0 kW"],"cortadora.jpg"],
+ ["Doblado","Dobladora de varilla","GW50",["Acero al carbón: hasta 50 mm","Varilla deformada Gr. III: hasta 40 mm","Plato de trabajo Ø 400 mm","Motor 4.0 kW"],"dobladora.jpg"],
+ ["Roscado","Roscadora de varilla","JBG-40F",["Roscado de varilla: 14 – 40 mm","Longitud máxima de rosca: 300 mm","Motor 5.5 kW"],"roscadora.jpg"],
+ ["Corte CNC","Cortadora CNC de oxicorte y plasma","",["Placa base para zapatas, placas y cartabones","Oxicorte para placa gruesa","Plasma para contornos y barrenos"],"cnc-oxicorte.jpg"],
+ ["Corte","Sierra cinta horizontal","SC-330A (13\")",["Redondo hasta Ø 330 mm","Rectangular hasta 330 × 530 mm","Cortes en ángulo hasta 330 × 280 mm"],"sierra-cinta.jpg"],
+ ["Router CNC","Router CNC","ART-2030ATC",["Mesa de 4 × 10 ft","Plantillas en MDF, plásticos de ingeniería y aluminio","Cambio automático de herramienta"],"router.jpg"],
+ ["Barrenado","Taladro radial","Ikeda RM-1300",["Brazo radial: barrena piezas grandes sin moverlas"],"taladro-radial.jpg"],
+ ["Barrenado","Taladro de columna","Rockwell 70-400",["Barrenación de precisión de piezas medianas"],"taladro-columna.jpg"],
+ ["Fresado","Fresadora vertical","Sharp",["Cabezal vertical con lectura digital","Mesa con ranuras en T y prensa de sujeción"],"fresadora.jpg"],
+ ["Limpieza de superficie","Olla de sandblast","",["Olla presurizada portátil","Remoción de óxido y pintura antes de soldar o recubrir"],"sandblast.jpg"]
+];
+const steps=[
+ ["Planos / BOM","Recibimos requerimientos, planos o listas de materiales."],
+ ["Cotización","Analizamos las necesidades y presentamos una propuesta."],
+ ["Programación","Organizamos materiales y procesos según el proyecto."],
+ ["Corte","Procesamos la varilla a las dimensiones requeridas."],
+ ["Doblado / roscado","Realizamos los procesos de cada pieza."],
+ ["Anclas y piezas especiales","Fabricamos componentes, soldamos placas y preparamos plantillas."],
+ ["Preparación","Organizamos y preparamos el material para su entrega."],
+ ["Entrega","Acero procesado y listo para utilizarse en obra."]
+];
+const ind=[
+ ["Construcción","Cimentaciones, columnas, trabes, losas, muros y elementos estructurales."],
+ ["Industria","Naves industriales, plantas, centros de distribución e infraestructura industrial."],
+ ["Minería","Cimentaciones, infraestructura y bases para equipos."],
+ ["Energía","Parques solares, subestaciones e infraestructura energética."],
+ ["Infraestructura","Puentes, carreteras, hospitales, escuelas y obras hidráulicas."],
+ ["Contratistas","Procesamiento de acero, piezas especiales y suministro de material procesado."]
+];
+const why=[
+ ["Precisión","Procesos de acuerdo con las dimensiones y especificaciones requeridas."],
+ ["Capacidad","Equipamiento especializado para corte, doblado y roscado."],
+ ["Flexibilidad","Trabajamos con tu material o lo suministramos."],
+ ["Eficiencia","Acero procesado, listo para avanzar en tu obra."],
+ ["Servicio","Acompañamiento desde la cotización hasta la entrega."],
+ ["Un solo proveedor","Procesamiento, suministro y accesorios en un mismo lugar."]
+];
+const prod=[
+ ["Varilla roscada","Suministro de varilla y varilla roscada."],
+ ["Tuercas","Tuercas para varilla roscada."],
+ ["Placas","Placas a la medida, cortadas por plasma u oxicorte CNC, y plantillas en MDF."],
+ ["Accesorios para anclaje","Accesorios para sistemas de anclaje y material relacionado."]
+];
+const $=id=>document.getElementById(id);
+const cards=a=>a.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('svc').innerHTML=cards(svc);
+$('ind').innerHTML=cards(ind);
+$('prod').innerHTML=cards(prod);
+$('dCut').innerHTML=dCut.map(d=>`<span>${d}</span>`).join('');
+$('dThr').innerHTML=dThr.map(d=>`<span>${d}</span>`).join('');
+$('eqs').innerHTML=eqs.map(([c,n,m,l,f])=>`<div class="eq">${f?`<div class="ph"><img src="fotos/${f}" alt="${n}" loading="lazy" onerror="this.parentNode.remove()"></div>`:''}<small>${c}</small><h3>${n}</h3>${m?`<p class="m">Modelo ${m}</p>`:''}<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+$('why').innerHTML=why.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
